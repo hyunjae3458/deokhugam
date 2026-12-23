@@ -32,6 +32,9 @@ CREATE TABLE IF NOT EXISTS books
     );
 
 CREATE UNIQUE INDEX IF NOT EXISTS uk_books_active_isbn ON books (isbn) WHERE isbn IS NOT NULL AND is_deleted = FALSE;
+CREATE INDEX IF NOT EXISTS idx_books_live_reviews
+    ON books (review_count DESC, created_at DESC, id DESC)
+    WHERE is_deleted = FALSE;
 
 CREATE TABLE IF NOT EXISTS reviews
 (

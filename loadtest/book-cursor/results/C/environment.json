@@ -1,0 +1,11 @@
+{
+  "version": "PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "table": 34185216,
+  "indexes": {
+    "books_pkey": 4423680,
+    "uk_books_active_isbn": 2859008,
+    "idx_books_live_reviews": 4489216
+  },
+  "active": 90000,
+  "rows": 100000
+}

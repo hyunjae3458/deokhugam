@@ -104,6 +104,18 @@ class BookRepositoryTest {
   }
 
   @Test
+  @DisplayName("리뷰 수 커서의 동점은 더 오래된 책만 포함하고 정렬 방향을 유지한다")
+  void reviewCountCursorBoundary() {
+    for (SortDirection direction : List.of(SortDirection.ASC, SortDirection.DESC)) {
+      int next = direction == SortDirection.ASC ? 200 : 50;
+      assertThat(bookRepository.findBooks(null, "reviewCount", direction, "100", time3, 50))
+          .extracting(Book::getReviewCount).containsExactly(100, next);
+      assertThat(bookRepository.findBooks(null, "reviewCount", direction, "100", time2, 50))
+          .extracting(Book::getReviewCount).containsExactly(next);
+    }
+  }
+
+  @Test
   @DisplayName("평점이 같으면 보조커서 기준(createdAt DESC)으로 정렬되어야 한다.")
   void testFirstPage() {
     // given

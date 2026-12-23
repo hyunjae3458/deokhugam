@@ -129,9 +129,11 @@ public class BookRepositoryQueryDslImpl implements BookRepositoryQueryDsl {
 
       case "reviewCount" -> {
         int countCursor = Integer.parseInt(cursor);
-        yield isAsc
-            ? book.reviewCount.gt(countCursor).or(book.reviewCount.eq(countCursor).and(book.createdAt.lt(after)))
-            : book.reviewCount.lt(countCursor).or(book.reviewCount.eq(countCursor).and(book.createdAt.lt(after)));
+        // 첫 키의 범위를 명시해 깊은 페이지에서도 인덱스 탐색을 커서 근처에서 시작한다.
+        BooleanExpression range = isAsc
+            ? book.reviewCount.goe(countCursor)
+            : book.reviewCount.loe(countCursor);
+        yield range.and(book.reviewCount.ne(countCursor).or(book.createdAt.lt(after)));
       }
 
       case "publishedDate" -> {
